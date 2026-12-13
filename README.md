@@ -73,12 +73,17 @@ The classifier never sees the shapes or the sensor's position, only the two dist
 The tests cover the shapes, the classifier on hand-made readings, whole simulations (rectangle + circle,
 polygons, an off-centre path, touching regions) over many random seeds, and the config checks.
 
+## Tests
+    pip install -r requirements.txt
+    python -m pytest -q
+
 ## Project layout
     main.py              runs a simulation and prints the state at every sample
     simulator.py         the simulated sensor (variable speed, noise) and the region geometry
     classifier.py        the classifier (dip detector and the five phases)
     config.json          default example: rectangle + circle
     config_polygons.json example: pentagon + triangle
+    tests/               pytest tests
 
 ## Limits
 - The sensor must follow the journey above: start outside, go through A, then B, then end outside, moving forward only.
