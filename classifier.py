@@ -69,9 +69,13 @@ class Classifier:
         if dip_a and self.phase <= 1:
             self.phase += 1
 
-        # B's edges are the dips in dist_b. A dip in dist_b means we are at B's edge,
-        # so if we somehow missed an earlier dip this puts us back on track.
-        if dip_b and self.phase < 4:
-            self.phase = 4 if self.phase == 3 else 3
+        # B's edges are the dips in dist_b, but only once we have reached A (phase 1) or are
+        # past it (phase 2). A dip in dist_b while still approaching A (phase 0) can't be
+        # real, so it is ignored. Accepting it from phase 1 as well covers two cases: the
+        # regions touching (both dips arrive together) and a missed dip when leaving A.
+        if dip_b and self.phase in (1, 2):
+            self.phase = 3
+        elif dip_b and self.phase == 3:
+            self.phase = 4
 
         return STATE_OF_PHASE[self.phase]
